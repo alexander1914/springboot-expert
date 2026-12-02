@@ -237,3 +237,5 @@ shortcut for **@RequestMapping(method = RequestMethod.PUT)**
 **@RequestBody:** is an annotation that reads the incoming HTTP request body and deserializes it
 into a target object (commonly JSON or XML to a Java/Kotlin object) using an HttpMessageConverter or HttpMessageReader.
 See the official Spring Framework documentation for more detail.
+
+**@Component:**

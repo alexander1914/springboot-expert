@@ -1,6 +1,8 @@
 package com.github.alexander1914.libraryapi.controller;
 
 import com.github.alexander1914.libraryapi.controller.dto.AutorDTO;
+import com.github.alexander1914.libraryapi.controller.dto.ErroRespostaDTO;
+import com.github.alexander1914.libraryapi.exceptions.RegistroDuplicadoException;
 import com.github.alexander1914.libraryapi.model.Autor;
 import com.github.alexander1914.libraryapi.service.AutorService;
 import org.springframework.http.ResponseEntity;
@@ -26,19 +28,24 @@ public class AutorController {
 
     /// EntryPoints
     @PostMapping
-    public ResponseEntity<Void> salvar(@RequestBody AutorDTO autorDTO) {
+    public ResponseEntity<Object> salvar(@RequestBody AutorDTO autorDTO) {
+        try {
+            Autor autorEntidade = autorDTO.mapearParaAutor();
 
-        Autor autorEntidade = autorDTO.mapearParaAutor();
+            autorService.salvarAutor(autorEntidade);
 
-        autorService.salvarAutor(autorEntidade);
+            URI location = ServletUriComponentsBuilder
+                    .fromCurrentRequest()
+                    .path("/{id}")
+                    .buildAndExpand(autorEntidade.getId())
+                    .toUri();
 
-        URI location = ServletUriComponentsBuilder
-                .fromCurrentRequest()
-                .path("/{id}")
-                .buildAndExpand(autorEntidade.getId())
-                .toUri();
+            return ResponseEntity.created(location).build();
+        } catch (RegistroDuplicadoException e) {
+            ErroRespostaDTO erroRespostaDTO = ErroRespostaDTO.conflito(e.getMessage());
+            return ResponseEntity.status(erroRespostaDTO.status()).body(erroRespostaDTO);
+        }
 
-        return ResponseEntity.created(location).build();
     }
 
     @GetMapping("{id}")
@@ -102,7 +109,7 @@ public class AutorController {
         UUID idAutor = UUID.fromString(id);
         Optional<Autor> autorOptional = autorService.obterPorId(idAutor);
 
-        if (autorOptional.isEmpty()){
+        if (autorOptional.isEmpty()) {
             return ResponseEntity.notFound().build();
         }
 
