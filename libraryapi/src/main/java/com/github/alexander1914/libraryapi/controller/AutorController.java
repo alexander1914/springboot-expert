@@ -2,6 +2,7 @@ package com.github.alexander1914.libraryapi.controller;
 
 import com.github.alexander1914.libraryapi.controller.dto.AutorDTO;
 import com.github.alexander1914.libraryapi.controller.dto.ErroRespostaDTO;
+import com.github.alexander1914.libraryapi.exceptions.OperacaoNaoPermitidaException;
 import com.github.alexander1914.libraryapi.exceptions.RegistroDuplicadoException;
 import com.github.alexander1914.libraryapi.model.Autor;
 import com.github.alexander1914.libraryapi.service.AutorService;
@@ -69,19 +70,26 @@ public class AutorController {
     }
 
     @DeleteMapping("{id}")
-    public ResponseEntity<Void> delatar(@PathVariable("id") String id) {
+    public ResponseEntity<Object> delatar(@PathVariable("id") String id) {
 
-        UUID idAutor = UUID.fromString(id);
+        try {
+            UUID idAutor = UUID.fromString(id);
 
-        Optional<Autor> autorOptional = autorService.obterPorId(idAutor);
+            Optional<Autor> autorOptional = autorService.obterPorId(idAutor);
 
-        if (autorOptional.isEmpty()) {
-            return ResponseEntity.notFound().build();
+            if (autorOptional.isEmpty()) {
+                return ResponseEntity.notFound().build();
+            }
+
+            autorService.deletar(autorOptional.get());
+
+            return ResponseEntity.noContent().build();
+        } catch (OperacaoNaoPermitidaException e) {
+            ErroRespostaDTO erroRespostaDTO = ErroRespostaDTO.respostaPadrao(e.getMessage());
+            return ResponseEntity.status(erroRespostaDTO.status()).body(erroRespostaDTO);
         }
 
-        autorService.deletar(autorOptional.get());
 
-        return ResponseEntity.noContent().build();
     }
 
     @GetMapping
@@ -102,24 +110,32 @@ public class AutorController {
     }
 
     @PutMapping("{id}")
-    public ResponseEntity<Void> atualizar(
+    public ResponseEntity<Object> atualizar(
             @PathVariable("id") String id,
             @RequestBody AutorDTO autorDTO) {
 
-        UUID idAutor = UUID.fromString(id);
-        Optional<Autor> autorOptional = autorService.obterPorId(idAutor);
+        try {
 
-        if (autorOptional.isEmpty()) {
-            return ResponseEntity.notFound().build();
+            UUID idAutor = UUID.fromString(id);
+            Optional<Autor> autorOptional = autorService.obterPorId(idAutor);
+
+            if (autorOptional.isEmpty()) {
+                return ResponseEntity.notFound().build();
+            }
+
+            Autor autor = autorOptional.get();
+            autor.setNome(autorDTO.nome());
+            autor.setNacionalidade(autorDTO.nacionalidade());
+            autor.setDataNascimento(autorDTO.dataNascimento());
+
+            autorService.atualizar(autor);
+
+            return ResponseEntity.noContent().build();
+        } catch (RegistroDuplicadoException e) {
+            ErroRespostaDTO erroRespostaDTO = ErroRespostaDTO.conflito(e.getMessage());
+            return ResponseEntity.status(erroRespostaDTO.status()).body(erroRespostaDTO);
         }
 
-        Autor autor = autorOptional.get();
-        autor.setNome(autorDTO.nome());
-        autor.setNacionalidade(autorDTO.nacionalidade());
-        autor.setDataNascimento(autorDTO.dataNascimento());
 
-        autorService.atualizar(autor);
-
-        return ResponseEntity.noContent().build();
     }
 }

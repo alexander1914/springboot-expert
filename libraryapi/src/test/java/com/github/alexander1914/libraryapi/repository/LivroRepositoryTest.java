@@ -32,8 +32,9 @@ class LivroRepositoryTest {
         livro.setDataPublicacao(LocalDate.of(1980, 1, 2));
 
         Autor autor = autorRepository
-                .findById(UUID.fromString("17df7d69-6ef6-452e-b7ee-e26bcf73b568"))
+                .findById(UUID.fromString("5006fabb-3f67-4262-b69a-80c311261517"))
                 .orElse(null);
+
         livro.setAutor(autor);
 
         livroRepository.save(livro);

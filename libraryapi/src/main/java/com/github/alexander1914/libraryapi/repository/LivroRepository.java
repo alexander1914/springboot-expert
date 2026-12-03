@@ -97,4 +97,6 @@ public interface LivroRepository extends JpaRepository<Livro, UUID> {
     @Query("update Livro set dataPublicacao = ?1")
     void updateDataPublicao(LocalDate novaData);
 
+    boolean existsByAutor(Autor autor);
+
 }
