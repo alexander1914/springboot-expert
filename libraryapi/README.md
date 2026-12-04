@@ -238,4 +238,8 @@ shortcut for **@RequestMapping(method = RequestMethod.PUT)**
 into a target object (commonly JSON or XML to a Java/Kotlin object) using an HttpMessageConverter or HttpMessageReader.
 See the official Spring Framework documentation for more detail.
 
-**@Component:**
+**@Component:** is an annotation that tells the Spring IoC (Inversion of Control) container to automatically detect and
+instantiate the class as a Spring Bean during classpath scanning.
+
+**@RequiredArgsConstructor:** is a **Lombok annotation** in Java that automatically generates a constructor for fields
+that require initialization: uninitialized final fields and fields marked with @NonNull

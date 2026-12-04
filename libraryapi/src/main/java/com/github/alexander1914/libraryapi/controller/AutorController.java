@@ -6,6 +6,7 @@ import com.github.alexander1914.libraryapi.exceptions.OperacaoNaoPermitidaExcept
 import com.github.alexander1914.libraryapi.exceptions.RegistroDuplicadoException;
 import com.github.alexander1914.libraryapi.model.Autor;
 import com.github.alexander1914.libraryapi.service.AutorService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
@@ -19,13 +20,10 @@ import java.util.stream.Collectors;
 @RestController
 @RequestMapping("/autores")
 /// http://localhost:8080/autores
+@RequiredArgsConstructor
 public class AutorController {
 
     private final AutorService autorService;
-
-    public AutorController(AutorService autorService) {
-        this.autorService = autorService;
-    }
 
     /// EntryPoints
     @PostMapping
