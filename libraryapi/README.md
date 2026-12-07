@@ -243,3 +243,15 @@ instantiate the class as a Spring Bean during classpath scanning.
 
 **@RequiredArgsConstructor:** is a **Lombok annotation** in Java that automatically generates a constructor for fields
 that require initialization: uninitialized final fields and fields marked with @NonNull
+
+## Validation
+
+Bean Validation provides a common way of validation through constraint declaration and metadata for Java applications.
+To use it, you annotate domain model properties with declarative validation constraints which are then enforced by the
+runtime. There are built-in constraints, and you can also define your own custom constraints.
+
+**@NotBlank:**
+
+**@NotNull:**
+
+**@Valid:**

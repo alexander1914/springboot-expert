@@ -6,6 +6,7 @@ import com.github.alexander1914.libraryapi.exceptions.OperacaoNaoPermitidaExcept
 import com.github.alexander1914.libraryapi.exceptions.RegistroDuplicadoException;
 import com.github.alexander1914.libraryapi.model.Autor;
 import com.github.alexander1914.libraryapi.service.AutorService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,7 +28,7 @@ public class AutorController {
 
     /// EntryPoints
     @PostMapping
-    public ResponseEntity<Object> salvar(@RequestBody AutorDTO autorDTO) {
+    public ResponseEntity<Object> salvar(@RequestBody @Valid AutorDTO autorDTO) {
         try {
             Autor autorEntidade = autorDTO.mapearParaAutor();
 
