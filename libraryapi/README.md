@@ -250,8 +250,15 @@ Bean Validation provides a common way of validation through constraint declarati
 To use it, you annotate domain model properties with declarative validation constraints which are then enforced by the
 runtime. There are built-in constraints, and you can also define your own custom constraints.
 
-**@NotBlank:**
+**@NotBlank:** is an annotation that checks that a character sequence (like a String) is not null and contains at least one non-whitespace character.
 
-**@NotNull:**
+**@NotNull:** is an annotation (jakarta.validation.constraints.NotNull or javax.validation.constraints.NotNull) that checks that an annotated field, parameter, or return value is not.
 
-**@Valid:**
+**@Valid:** is an annotation used to trigger validation on an object, method parameter, property, or nested object graph.
+
+**@RestControllerAdvice:** is an  annotation that combines @ControllerAdvice with @ResponseBody, in effect simply an @ControllerAdvice whose exception handler methods render to the response body.
+
+**@ExceptionHandler:** is an Annotation for handling exceptions in specific handler classes and/or handler methods.
+Handler methods which are annotated with this annotation are allowed to have very flexible signatures.
+
+**@ResponseStatus:** is an annotation on an exception class, or when setting the reason attribute of this annotation, the HttpServletResponse.sendError method will be used.
