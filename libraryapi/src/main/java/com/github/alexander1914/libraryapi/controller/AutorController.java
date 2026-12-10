@@ -69,7 +69,7 @@ public class AutorController {
     }
 
     @DeleteMapping("{id}")
-    public ResponseEntity<Object> delatar(@PathVariable("id") String id) {
+    public ResponseEntity<Object> deletar(@PathVariable("id") String id) {
 
         try {
             UUID idAutor = UUID.fromString(id);
@@ -111,7 +111,7 @@ public class AutorController {
     @PutMapping("{id}")
     public ResponseEntity<Object> atualizar(
             @PathVariable("id") String id,
-            @RequestBody AutorDTO autorDTO) {
+            @RequestBody @Valid AutorDTO autorDTO) {
 
         try {
 

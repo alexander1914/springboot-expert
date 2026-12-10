@@ -256,6 +256,10 @@ runtime. There are built-in constraints, and you can also define your own custom
 
 **@Valid:** is an annotation used to trigger validation on an object, method parameter, property, or nested object graph.
 
+**@Size:** is an annotation that element size must be between the specified boundaries (included).
+
+**@Past:** is an annotation that element must be an instant, date or time in the past.
+
 **@RestControllerAdvice:** is an  annotation that combines @ControllerAdvice with @ResponseBody, in effect simply an @ControllerAdvice whose exception handler methods render to the response body.
 
 **@ExceptionHandler:** is an Annotation for handling exceptions in specific handler classes and/or handler methods.
