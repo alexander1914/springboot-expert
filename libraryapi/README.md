@@ -199,6 +199,11 @@ lifecycle events.
 **@EnableJpaAuditing:** is an annotation that activates automatic tracking of entity creation and modification metadata
 (timestamps and user principals).
 
+**ExampleMatcher:** can be created for an object type. Instances of ExampleMatcher can be either
+matchingAll() or matchingAny() and settings can be tuned with methods in a fluent style.
+
+**Example:** takes a probe to define the example. Matching options and type safety can be tuned using org.springframework.data.domain.ExampleMatcher.
+
 ### RESTFul
 
 is an acronym for Representational State Transfer and an architectural style (a named set of constraints) for
@@ -250,19 +255,24 @@ Bean Validation provides a common way of validation through constraint declarati
 To use it, you annotate domain model properties with declarative validation constraints which are then enforced by the
 runtime. There are built-in constraints, and you can also define your own custom constraints.
 
-**@NotBlank:** is an annotation that checks that a character sequence (like a String) is not null and contains at least one non-whitespace character.
+**@NotBlank:** is an annotation that checks that a character sequence (like a String) is not null and contains at least
+one non-whitespace character.
 
-**@NotNull:** is an annotation (jakarta.validation.constraints.NotNull or javax.validation.constraints.NotNull) that checks that an annotated field, parameter, or return value is not.
+**@NotNull:** is an annotation (jakarta.validation.constraints.NotNull or javax.validation.constraints.NotNull) that
+checks that an annotated field, parameter, or return value is not.
 
-**@Valid:** is an annotation used to trigger validation on an object, method parameter, property, or nested object graph.
+**@Valid:** is an annotation used to trigger validation on an object, method parameter, property, or nested object
+graph.
 
 **@Size:** is an annotation that element size must be between the specified boundaries (included).
 
 **@Past:** is an annotation that element must be an instant, date or time in the past.
 
-**@RestControllerAdvice:** is an  annotation that combines @ControllerAdvice with @ResponseBody, in effect simply an @ControllerAdvice whose exception handler methods render to the response body.
+**@RestControllerAdvice:** is an annotation that combines @ControllerAdvice with @ResponseBody, in effect simply
+an @ControllerAdvice whose exception handler methods render to the response body.
 
 **@ExceptionHandler:** is an Annotation for handling exceptions in specific handler classes and/or handler methods.
 Handler methods which are annotated with this annotation are allowed to have very flexible signatures.
 
-**@ResponseStatus:** is an annotation on an exception class, or when setting the reason attribute of this annotation, the HttpServletResponse.sendError method will be used.
+**@ResponseStatus:** is an annotation on an exception class, or when setting the reason attribute of this annotation,
+the HttpServletResponse.sendError method will be used.
