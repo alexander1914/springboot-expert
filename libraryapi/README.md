@@ -26,7 +26,7 @@
 
 ### Scripts SQL
 
-``` sql
+```sql
     CREATE TABLE autor(
         id uuid not null primary key,
         nome varchar(100) not null,
@@ -39,14 +39,14 @@
     
     CREATE TABLE livro(
         id uuid not null primary key,
-        isbn varchar (20) not null,
+        isbn varchar (20) not null unique,
         titulo varchar(150) not null,
         data_publicacao date not null,
         genero varchar(30) not null,
         preco numeric(18,2),
         data_cadastro timestamp,
         data_atualizacao timestamp,
-        id_usuario uuid
+        id_usuario uuid,
         id_autor uuid not null references autor(id),
         CONSTRAINT chk_genero check (genero in ('FICCAO', 'FANTASIA', 'MISTERIO', 'ROMANCE', 'BIOGRAFIA', 'CIENCIA'))
     );
