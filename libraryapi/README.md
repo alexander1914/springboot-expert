@@ -268,6 +268,8 @@ graph.
 
 **@Past:** is an annotation that element must be an instant, date or time in the past.
 
+**@ISBN:** is an annotation that checks if the character sequence is a valid **ISBN** the length of the number and the check digit are both verified.
+
 **@RestControllerAdvice:** is an annotation that combines @ControllerAdvice with @ResponseBody, in effect simply
 an @ControllerAdvice whose exception handler methods render to the response body.
 
