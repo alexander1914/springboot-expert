@@ -2,6 +2,7 @@ package com.github.alexander1914.libraryapi.controller;
 
 import com.github.alexander1914.libraryapi.controller.dto.AutorDTO;
 import com.github.alexander1914.libraryapi.controller.dto.ErroRespostaDTO;
+import com.github.alexander1914.libraryapi.controller.mappers.AutorMapper;
 import com.github.alexander1914.libraryapi.exceptions.OperacaoNaoPermitidaException;
 import com.github.alexander1914.libraryapi.exceptions.RegistroDuplicadoException;
 import com.github.alexander1914.libraryapi.model.Autor;
@@ -25,19 +26,20 @@ import java.util.stream.Collectors;
 public class AutorController {
 
     private final AutorService autorService;
+    private final AutorMapper autorMapper;
 
     /// EntryPoints
     @PostMapping
     public ResponseEntity<Object> salvar(@RequestBody @Valid AutorDTO autorDTO) {
         try {
-            Autor autorEntidade = autorDTO.mapearParaAutor();
+            Autor autor = autorMapper.toEntity(autorDTO);
 
-            autorService.salvarAutor(autorEntidade);
+            autorService.salvarAutor(autor);
 
             URI location = ServletUriComponentsBuilder
                     .fromCurrentRequest()
                     .path("/{id}")
-                    .buildAndExpand(autorEntidade.getId())
+                    .buildAndExpand(autor.getId())
                     .toUri();
 
             return ResponseEntity.created(location).build();
@@ -45,7 +47,6 @@ public class AutorController {
             ErroRespostaDTO erroRespostaDTO = ErroRespostaDTO.conflito(e.getMessage());
             return ResponseEntity.status(erroRespostaDTO.status()).body(erroRespostaDTO);
         }
-
     }
 
     @GetMapping("{id}")
@@ -53,19 +54,11 @@ public class AutorController {
 
         UUID idAutor = UUID.fromString(id);
 
-        Optional<Autor> autorOptional = autorService.obterPorId(idAutor);
-
-        if (autorOptional.isPresent()) {
-            Autor autor = autorOptional.get();
-            AutorDTO autorDTO = new AutorDTO(
-                    autor.getId(),
-                    autor.getNome(),
-                    autor.getDataNascimento(),
-                    autor.getNacionalidade());
-            return ResponseEntity.ok(autorDTO);
-        }
-
-        return ResponseEntity.notFound().build();
+        return autorService.obterPorId(idAutor)
+                .map(autor -> {
+                    AutorDTO autorDTO = autorMapper.toDto(autor);
+                    return ResponseEntity.ok(autorDTO);
+                }).orElseGet(() -> ResponseEntity.notFound().build());
     }
 
     @DeleteMapping("{id}")
@@ -87,8 +80,6 @@ public class AutorController {
             ErroRespostaDTO erroRespostaDTO = ErroRespostaDTO.respostaPadrao(e.getMessage());
             return ResponseEntity.status(erroRespostaDTO.status()).body(erroRespostaDTO);
         }
-
-
     }
 
     @GetMapping
@@ -100,9 +91,7 @@ public class AutorController {
 
         List<AutorDTO> listaAutores = resultado
                 .stream()
-                .map(autor -> new AutorDTO(
-                        autor.getId(), autor.getNome(), autor.getDataNascimento(), autor.getNacionalidade()
-                ))
+                .map(autorMapper::toDto)
                 .collect(Collectors.toList());
 
         return ResponseEntity.ok(listaAutores);
@@ -134,7 +123,5 @@ public class AutorController {
             ErroRespostaDTO erroRespostaDTO = ErroRespostaDTO.conflito(e.getMessage());
             return ResponseEntity.status(erroRespostaDTO.status()).body(erroRespostaDTO);
         }
-
-
     }
 }
