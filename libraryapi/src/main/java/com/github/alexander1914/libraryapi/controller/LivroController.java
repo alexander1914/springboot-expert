@@ -14,10 +14,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.net.URI;
+
 @RestController
 @RequestMapping("/livros")
 @RequiredArgsConstructor
-public class LivroController {
+public class LivroController implements GenericController {
 
     private final LivroService livroService;
     private final LivroMapper livroMapper;
@@ -26,8 +28,12 @@ public class LivroController {
     public ResponseEntity<Object> salvar(@RequestBody @Valid CadastroLivroDTO cadastroLivroDTO){
         try {
             Livro livro = livroMapper.toEntity(cadastroLivroDTO);
+
             livroService.salvar(livro);
-            return ResponseEntity.ok(livro);
+
+            URI url = gerarHeaderLocation(livro.getId());
+
+            return ResponseEntity.created(url).build();
         } catch (RegistroDuplicadoException e) {
             ErroRespostaDTO erroRespostaDTO = ErroRespostaDTO.conflito(e.getMessage());
             return ResponseEntity.status(erroRespostaDTO.status()).body(erroRespostaDTO);

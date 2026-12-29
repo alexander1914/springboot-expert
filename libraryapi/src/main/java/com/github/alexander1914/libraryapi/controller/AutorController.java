@@ -23,7 +23,7 @@ import java.util.stream.Collectors;
 @RequestMapping("/autores")
 /// http://localhost:8080/autores
 @RequiredArgsConstructor
-public class AutorController {
+public class AutorController implements GenericController {
 
     private final AutorService autorService;
     private final AutorMapper autorMapper;
@@ -36,11 +36,7 @@ public class AutorController {
 
             autorService.salvarAutor(autor);
 
-            URI location = ServletUriComponentsBuilder
-                    .fromCurrentRequest()
-                    .path("/{id}")
-                    .buildAndExpand(autor.getId())
-                    .toUri();
+            URI location = gerarHeaderLocation(autor.getId());
 
             return ResponseEntity.created(location).build();
         } catch (RegistroDuplicadoException e) {
