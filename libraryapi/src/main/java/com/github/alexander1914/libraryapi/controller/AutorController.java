@@ -30,19 +30,15 @@ public class AutorController implements GenericController {
 
     /// EntryPoints
     @PostMapping
-    public ResponseEntity<Object> salvar(@RequestBody @Valid AutorDTO autorDTO) {
-        try {
-            Autor autor = autorMapper.toEntity(autorDTO);
+    public ResponseEntity<Void> salvar(@RequestBody @Valid AutorDTO autorDTO) {
 
-            autorService.salvarAutor(autor);
+        Autor autor = autorMapper.toEntity(autorDTO);
 
-            URI location = gerarHeaderLocation(autor.getId());
+        autorService.salvarAutor(autor);
 
-            return ResponseEntity.created(location).build();
-        } catch (RegistroDuplicadoException e) {
-            ErroRespostaDTO erroRespostaDTO = ErroRespostaDTO.conflito(e.getMessage());
-            return ResponseEntity.status(erroRespostaDTO.status()).body(erroRespostaDTO);
-        }
+        URI location = gerarHeaderLocation(autor.getId());
+
+        return ResponseEntity.created(location).build();
     }
 
     @GetMapping("{id}")
@@ -58,24 +54,19 @@ public class AutorController implements GenericController {
     }
 
     @DeleteMapping("{id}")
-    public ResponseEntity<Object> deletar(@PathVariable("id") String id) {
+    public ResponseEntity<Void> deletar(@PathVariable("id") String id) {
 
-        try {
-            UUID idAutor = UUID.fromString(id);
+        UUID idAutor = UUID.fromString(id);
 
-            Optional<Autor> autorOptional = autorService.obterPorId(idAutor);
+        Optional<Autor> autorOptional = autorService.obterPorId(idAutor);
 
-            if (autorOptional.isEmpty()) {
-                return ResponseEntity.notFound().build();
-            }
-
-            autorService.deletar(autorOptional.get());
-
-            return ResponseEntity.noContent().build();
-        } catch (OperacaoNaoPermitidaException e) {
-            ErroRespostaDTO erroRespostaDTO = ErroRespostaDTO.respostaPadrao(e.getMessage());
-            return ResponseEntity.status(erroRespostaDTO.status()).body(erroRespostaDTO);
+        if (autorOptional.isEmpty()) {
+            return ResponseEntity.notFound().build();
         }
+
+        autorService.deletar(autorOptional.get());
+
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping
@@ -94,30 +85,24 @@ public class AutorController implements GenericController {
     }
 
     @PutMapping("{id}")
-    public ResponseEntity<Object> atualizar(
+    public ResponseEntity<Void> atualizar(
             @PathVariable("id") String id,
             @RequestBody @Valid AutorDTO autorDTO) {
 
-        try {
+        UUID idAutor = UUID.fromString(id);
+        Optional<Autor> autorOptional = autorService.obterPorId(idAutor);
 
-            UUID idAutor = UUID.fromString(id);
-            Optional<Autor> autorOptional = autorService.obterPorId(idAutor);
-
-            if (autorOptional.isEmpty()) {
-                return ResponseEntity.notFound().build();
-            }
-
-            Autor autor = autorOptional.get();
-            autor.setNome(autorDTO.nome());
-            autor.setNacionalidade(autorDTO.nacionalidade());
-            autor.setDataNascimento(autorDTO.dataNascimento());
-
-            autorService.atualizar(autor);
-
-            return ResponseEntity.noContent().build();
-        } catch (RegistroDuplicadoException e) {
-            ErroRespostaDTO erroRespostaDTO = ErroRespostaDTO.conflito(e.getMessage());
-            return ResponseEntity.status(erroRespostaDTO.status()).body(erroRespostaDTO);
+        if (autorOptional.isEmpty()) {
+            return ResponseEntity.notFound().build();
         }
+
+        Autor autor = autorOptional.get();
+        autor.setNome(autorDTO.nome());
+        autor.setNacionalidade(autorDTO.nacionalidade());
+        autor.setDataNascimento(autorDTO.dataNascimento());
+
+        autorService.atualizar(autor);
+
+        return ResponseEntity.noContent().build();
     }
 }

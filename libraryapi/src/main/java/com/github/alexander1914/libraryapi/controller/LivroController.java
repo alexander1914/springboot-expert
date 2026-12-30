@@ -25,18 +25,13 @@ public class LivroController implements GenericController {
     private final LivroMapper livroMapper;
 
     @PostMapping
-    public ResponseEntity<Object> salvar(@RequestBody @Valid CadastroLivroDTO cadastroLivroDTO){
-        try {
-            Livro livro = livroMapper.toEntity(cadastroLivroDTO);
+    public ResponseEntity<Void> salvar(@RequestBody @Valid CadastroLivroDTO cadastroLivroDTO) {
+        Livro livro = livroMapper.toEntity(cadastroLivroDTO);
 
-            livroService.salvar(livro);
+        livroService.salvar(livro);
 
-            URI url = gerarHeaderLocation(livro.getId());
+        URI url = gerarHeaderLocation(livro.getId());
 
-            return ResponseEntity.created(url).build();
-        } catch (RegistroDuplicadoException e) {
-            ErroRespostaDTO erroRespostaDTO = ErroRespostaDTO.conflito(e.getMessage());
-            return ResponseEntity.status(erroRespostaDTO.status()).body(erroRespostaDTO);
-        }
+        return ResponseEntity.created(url).build();
     }
 }
